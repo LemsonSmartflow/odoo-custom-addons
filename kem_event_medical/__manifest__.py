@@ -59,6 +59,7 @@ All demonstration records are fictional.
         'views/website_templates.xml',
     ],
     'demo': [
+        'demo/company.xml',
         'demo/demo_data.xml',
     ],
     'application': True,

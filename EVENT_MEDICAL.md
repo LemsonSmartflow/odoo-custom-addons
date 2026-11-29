@@ -1,93 +1,53 @@
-# Event Medical Services addon
+# Event Medical Services — dedicated demo branch
 
-The demonstration is provided as **one single Odoo addon**: `kem_event_medical`.
-It sits alongside the untouched car rental addons at the repository root.
+This branch exists only for the emergency / event medical services demonstration.
+
+## Contents
 
 ```
-car_rental_management_odoo/
-car_rental_sign_bridge/
-kem_event_medical/            <-- the Event Medical addon
-compose.yaml
+kem_event_medical/     the only addon on this branch
+EVENT_MEDICAL.md       this file
 ```
 
-There is no second Event Medical module. Odoo.sh therefore has only one new
-addon to install from this repository.
+No car rental addons, no local compose file. A fresh Odoo.sh database built from
+this branch therefore contains only the Event Medical application and its
+fictional demonstration data.
+
+## What the addon does
+
+One Odoo addon: `kem_event_medical`. It provides:
+
+- **Event Bookings** — the 10-stage event workflow, crew, vehicles, quotation link
+- **Operational Jobs** — the deployment status workflow
+- **Documents** — document register
+- **Dashboard** — live figures from bookings, jobs, fleet, stock and accounting
+- **Website Leads** — public enquiry form at `/event-medical/enquire`, CRM
+  opportunities and draft bookings, plus the qualification queue
+- **Connected Applications** — links to CRM, Sales, Employees, Fleet, Inventory,
+  Maintenance, Invoicing, Planning, Documents and Sign
 
 ## Dependencies
 
-Standard applications: CRM, Sales, Contacts, Employees, Fleet, Inventory,
-Maintenance, Project, Accounting, Expenses, Website and Website CRM.
+Standard: CRM, Sales, Contacts, Employees, Fleet, Inventory, Maintenance,
+Project, Accounting, Expenses, Website, Website CRM.
 
-Enterprise applications: **Planning**, **Documents** and **Sign**.
+Enterprise: Planning, Documents, Sign.
 
-**Field Service is optional.** The separate `fieldservice` app is not a
-dependency. When it is available, operational jobs also create linked Field
-Service tasks; when it is not, the job workflow still works.
+Optional: Field Service (jobs create Field Service tasks only when that app is
+installed).
 
-## How the apps communicate
+## Demonstration data
 
-The addon exposes hooks that synchronise the custom records with Enterprise
-apps:
+- `demo/company.xml` renames the main company to *Kalahari Emergency & Event
+  Medical Services (Pty) Ltd*.
+- `demo/demo_data.xml` creates fictional customers, opportunities, service
+  products, quotations, crew, vehicles, bookings, jobs and documents.
 
-| Hook | Action |
-|---|---|
-| `booking._enterprise_on_confirm()` | Creates a booking confirmation file in **Documents** |
-| `booking._enterprise_create_planning_slots()` | Creates a **Planning** slot per assigned employee |
-| `booking._enterprise_on_complete()` | Publishes the service report to **Documents**, refreshes Sign |
-| `job._enterprise_create_fsm_task()` | Creates a linked **Field Service** task when `fieldservice` is installed |
+Both load **only when the database is created with demo data enabled**, which is
+the default for Odoo.sh development builds.
 
-## Website lead capture
+## Odoo.sh
 
-Public page: **`/event-medical/enquire`** (also linked in the website top menu
-as "Request Medical Cover"). The form collects contact details, event type,
-date, venue, attendance, service hours and requirements. On submit it creates:
-
-1. a `crm.lead` opportunity in the **New Enquiry** stage, tagged with the
-   `Website Enquiry` UTM source, and
-2. a draft `kem.event.booking` linked to that opportunity.
-
-**Event Medical → Website Leads** shows only those website opportunities. From
-the list you can qualify them using the **Create Event Medical Booking** server
-action, which turns an opportunity into a booking for the scheduling workflow.
-This is the lead-mining / opportunity hand-off in the demonstration.
-
-Standard Odoo links carry the rest of the flow:
-
-```
-Website form ──► CRM opportunity ──► booking ──► quotation ──► invoice
-                      ▲
-                      └── Website Leads queue (lead mining)
-```
-
-```
-CRM opportunity ──► booking ──► quotation (sale.order) ──► invoice (account.move)
-                      ├──► hr.employee team ──► planning.slot
-                      ├──► fleet.vehicle ──► field service task (optional)
-                      ├──► project.project / project.task
-                      └──► kem.document.record ──► documents.document / sign.request
-```
-
-## Odoo.sh deployment
-
-1. Push this repository.
-2. Install / ensure **Planning**, **Documents** and **Sign** are available.
-3. Install **Event Medical Services**.
-
-The fictional sample records are in `demo/demo_data.xml` and load only when
-demo data is enabled on the database.
-
-## Source layout
-
-```
-kem_event_medical/
-  models/booking.py                 Event booking hub + integration hooks
-  models/job.py                     Operational job workflow
-  models/document.py                Document register
-  models/dashboard.py               Live management figures
-  models/enterprise_*.py            Enterprise synchronisation and link fields
-  security/                         Groups, access rights, company record rules
-  views/                            Bookings, jobs, documents, dashboard, navigation,
-                                    plus Enterprise form extensions
-  data/                             Sequences, CRM pipeline stages
-  demo/                             Fictional demonstration records
-```
+Push to this branch, then on Odoo.sh use **+** under *Development* and select
+this branch (or **Rebuild** an existing build of it). Odoo.sh creates a fresh
+database with demo data automatically.

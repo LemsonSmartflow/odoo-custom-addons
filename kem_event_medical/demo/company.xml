@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+
+    <!-- Demo-only: renames the database's main company to the fictional
+         emergency service provider. Loaded only when demo data is enabled. -->
+    <record id="base.main_company" model="res.company">
+        <field name="name">Kalahari Emergency &amp; Event Medical Services (Pty) Ltd</field>
+        <field name="street">Plot 123, Kgale View</field>
+        <field name="city">Gaborone</field>
+        <field name="zip">00000</field>
+        <field name="country_id" search="[('code', '=', 'BW')]"/>
+        <field name="phone">+267 71 234 567</field>
+        <field name="email">operations@kemedresponse.co.bw</field>
+        <field name="vat">BW-VAT-40128847</field>
+        <field name="company_registry">BW-2024-018842</field>
+    </record>
+
+</odoo>
