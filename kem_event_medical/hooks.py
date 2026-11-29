@@ -12,8 +12,6 @@ never break the module installation.
 """
 import logging
 
-from odoo import SUPERUSER_ID, api
-
 _logger = logging.getLogger(__name__)
 
 
@@ -31,9 +29,9 @@ def _protected_ids(env):
     return protected
 
 
-def remove_odoo_demo_data(cr, registry):
-    env = api.Environment(cr, SUPERUSER_ID, {})
-
+def remove_odoo_demo_data(env):
+    # Odoo 19 calls post_init hooks with the environment as their only
+    # argument (older versions passed (cr, registry)).
     # Only act on databases where our demo data was actually loaded.
     if not env.ref('kem_event_medical.employee_paramedic', raise_if_not_found=False):
         return
