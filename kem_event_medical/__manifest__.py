@@ -64,4 +64,8 @@ All demonstration records are fictional.
     ],
     'application': True,
     'installable': True,
+    # Demo branch only: removes Odoo's own demo records after our demo data
+    # has loaded, so the development database contains only the emergency
+    # service company. Safe no-op on databases without demo data.
+    'post_init_hook': 'remove_odoo_demo_data',
 }

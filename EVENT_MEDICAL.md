@@ -46,6 +46,12 @@ installed).
 Both load **only when the database is created with demo data enabled**, which is
 the default for Odoo.sh development builds.
 
+Odoo.sh cannot be configured to skip demo data on a development branch, so
+this branch includes a `post_init_hook` that removes Odoo's own demo records
+(demo employees, partners, products, leads, etc.) after our demo data loads.
+It keeps our records, the company and its partner, and the admin/root users.
+The hook is a no-op when demo data is not loaded.
+
 ## Odoo.sh
 
 Push to this branch, then on Odoo.sh use **+** under *Development* and select
