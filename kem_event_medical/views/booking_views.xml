@@ -30,6 +30,10 @@
                     <button name="action_deploy" type="object" string="Deploy" invisible="state != 'ready'"/>
                     <button name="action_complete" type="object" string="Mark Completed" invisible="state != 'in_progress'"/>
                     <button name="action_next" type="object" string="Advance Status"/>
+                    <button name="%(kem_event_medical.action_report_kem_booking_confirmation)d" type="action"
+                            string="Print Confirmation" icon="fa-print"/>
+                    <button name="%(kem_event_medical.action_report_kem_service_report)d" type="action"
+                            string="Print Service Report" icon="fa-file-text-o"/>
                     <field name="state" widget="statusbar" statusbar_visible="enquiry,assessment,quotation,awaiting,confirmed,planning,ready,in_progress,completed"/>
                 </header>
                 <sheet>

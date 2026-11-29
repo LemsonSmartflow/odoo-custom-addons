@@ -1,6 +1,6 @@
 {
     'name': 'Event Medical Services',
-    'version': '19.0.3.3.0',
+    'version': '19.0.4.0.0',
     'summary': 'Emergency response and event medical bookings, jobs and records',
     'category': 'Services',
     'author': 'Smartflow',
@@ -46,6 +46,7 @@ All demonstration records are fictional.
         'data/sequences.xml',
         'data/pipeline_stages.xml',
         'data/website_leads.xml',
+        'data/email_enquiries.xml',
         'views/booking_views.xml',
         'views/job_views.xml',
         'views/document_views.xml',
@@ -57,10 +58,12 @@ All demonstration records are fictional.
         'views/enterprise_navigation_views.xml',
         'views/crm_leads_views.xml',
         'views/website_templates.xml',
+        'reports/kem_reports.xml',
     ],
     'demo': [
         'demo/company.xml',
         'demo/demo_data.xml',
+        'demo/hero_data.xml',
     ],
     'application': True,
     'installable': True,

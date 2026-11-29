@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <template id="report_kem_booking_confirmation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page mt-4">
+                        <h2 class="text-center fw-bold">Booking Confirmation</h2>
+                        <p class="text-center text-muted">Reference: <t t-esc="doc.reference"/></p>
+                        <table class="table table-sm table-borderless">
+                            <tr><th>Customer</th><td><t t-esc="doc.partner_id.name"/></td></tr>
+                            <tr><th>Event</th><td><t t-esc="doc.name"/></td></tr>
+                            <tr><th>Venue</th><td><t t-esc="doc.location"/></td></tr>
+                            <tr><th>Date</th><td><t t-esc="doc.start_date"/> <t t-if="doc.end_date and doc.end_date != doc.start_date">– <t t-esc="doc.end_date"/></t></td></tr>
+                            <tr><th>Service hours</th><td><t t-esc="doc.service_start"/> – <t t-esc="doc.service_end"/></td></tr>
+                            <tr><th>Expected attendance</th><td><t t-esc="doc.attendance"/></td></tr>
+                            <tr><th>Assigned team</th><td><t t-esc="', '.join(doc.team_ids.mapped('name'))"/></td></tr>
+                            <tr><th>Vehicles</th><td><t t-esc="', '.join(doc.vehicle_ids.mapped('display_name'))"/></td></tr>
+                        </table>
+                        <h4>Service requirements</h4>
+                        <p><t t-esc="doc.requirement"/></p>
+                        <h4>Equipment</h4>
+                        <p><t t-esc="doc.equipment_required"/></p>
+                        <p class="text-muted small mt-5">
+                            Demonstration document — all names and records are fictional.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_kem_service_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page mt-4">
+                        <h2 class="text-center fw-bold">Service Report</h2>
+                        <p class="text-center text-muted">Booking: <t t-esc="doc.reference"/></p>
+                        <table class="table table-sm table-borderless">
+                            <tr><th>Event</th><td><t t-esc="doc.name"/></td></tr>
+                            <tr><th>Customer</th><td><t t-esc="doc.partner_id.name"/></td></tr>
+                            <tr><th>Completed</th><td><t t-esc="doc.end_date or doc.start_date"/></td></tr>
+                            <tr><th>Team deployed</th><td><t t-esc="', '.join(doc.team_ids.mapped('name'))"/></td></tr>
+                        </table>
+                        <h4>Operational notes</h4>
+                        <p><t t-esc="doc.notes"/></p>
+                        <h4>Completion notes</h4>
+                        <p><t t-esc="doc.completion_notes"/></p>
+                        <t t-if="doc.job_ids">
+                            <h4>Operational jobs</h4>
+                            <ul>
+                                <li t-foreach="doc.job_ids" t-as="job">
+                                    <t t-esc="job.reference"/> — <t t-esc="job.name"/> (<t t-esc="job.state"/>)
+                                </li>
+                            </ul>
+                        </t>
+                        <p class="text-muted small mt-5">
+                            Demonstration document — all names and records are fictional.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_kem_booking_confirmation" model="ir.actions.report">
+        <field name="name">Booking Confirmation</field>
+        <field name="model">kem.event.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kem_event_medical.report_kem_booking_confirmation</field>
+        <field name="report_file">kem_event_medical.report_kem_booking_confirmation</field>
+        <field name="print_report_name">'Booking-%s' % object.reference</field>
+        <field name="binding_model_id" ref="model_kem_event_booking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_kem_service_report" model="ir.actions.report">
+        <field name="name">Service Report</field>
+        <field name="model">kem.event.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kem_event_medical.report_kem_service_report</field>
+        <field name="report_file">kem_event_medical.report_kem_service_report</field>
+        <field name="print_report_name">'Service-%s' % object.reference</field>
+        <field name="binding_model_id" ref="model_kem_event_booking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

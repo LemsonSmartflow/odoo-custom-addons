@@ -1,5 +1,5 @@
 """Public website enquiry form -> CRM opportunity + draft event booking."""
-from odoo import http
+from odoo import fields, http
 from odoo.http import request
 
 
@@ -73,6 +73,25 @@ class KemWebsiteEnquiry(http.Controller):
         }
         booking = request.env['kem.event.booking'].sudo().create(booking_vals)
         lead.sudo().write({'kem_booking_id': booking.id})
+
+        # Notify the assigned user: a bell notification plus a To Do activity.
+        todo = request.env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
+        if todo:
+            request.env['mail.activity'].sudo().create({
+                'activity_type_id': todo.id,
+                'summary': 'New website enquiry: %s' % lead.name,
+                'note': '<p>Review and qualify this website enquiry.</p>',
+                'res_model_id': request.env['ir.model'].sudo()._get('crm.lead').id,
+                'res_id': lead.id,
+                'user_id': sales_user.id,
+                'date_deadline': fields.Date.context_today(request.env),
+            })
+        lead.sudo().message_post(
+            body='<p>New website enquiry received and assigned to %s.</p>' % sales_user.name,
+            partner_ids=[sales_user.partner_id.id],
+            message_type='notification',
+            subtype_xmlid='mail.mt_comment',
+        )
         return request.redirect('/event-medical/enquire/thanks?ref=%s&opp_id=%s'
                                 % (booking.reference, lead.id))
 

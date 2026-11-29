@@ -52,6 +52,25 @@ this branch includes a `post_init_hook` that removes Odoo's own demo records
 It keeps our records, the company and its partner, and the admin/root users.
 The hook is a no-op when demo data is not loaded.
 
+A **hero event** (`demo/hero_data.xml`) is fully worked end to end: Won
+opportunity, confirmed quotation, completed booking with crew and two
+ambulances, completed job, signed agreement, service report and posted invoice.
+
+## Lead sources and notifications
+
+- Website form at `/event-medical/enquire` creates a CRM **opportunity**, a
+  linked draft booking, a bell notification and a To Do activity for the
+  assigned user.
+- Emails to `event-medical@<catchall domain>` create opportunities tagged
+  **Email Enquiry** via an Odoo `mail.alias`; an automated action notifies the
+  assigned user. Both sources have their own menu under Event Medical.
+
+## Branded PDF reports
+
+Two QWeb PDF reports are available from the booking form and the Print menu:
+**Booking Confirmation** and **Service Report**. Both use Odoo's external
+layout, so the company logo and address appear automatically.
+
 ## Odoo.sh
 
 Push to this branch, then on Odoo.sh use **+** under *Development* and select

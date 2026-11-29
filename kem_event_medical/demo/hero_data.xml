@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+
+    <!-- A fully worked "hero" event for the demonstration story. -->
+    <record id="partner_national_games" model="res.partner">
+        <field name="name">Botswana National Games Committee</field>
+        <field name="email">secretariat@nationalgames.co.bw</field>
+        <field name="phone">+267 39 480 220</field>
+        <field name="customer_rank" eval="1"/>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="lead_national_games" model="crm.lead">
+        <field name="name">Medical standby — Botswana National Games</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="type">opportunity</field>
+        <field name="stage_id" ref="stage_won"/>
+        <field name="expected_revenue" eval="28500"/>
+        <field name="probability" eval="100"/>
+        <field name="source_id" ref="utm_source_website_enquiry"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="description">Full medical standby for the national games: six personnel, two ambulances, three first aid points.</field>
+    </record>
+
+    <record id="quotation_national_games" model="sale.order">
+        <field name="name">QUO-2026-010</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="note">Payment within 14 days of invoice. 50% deposit received.</field>
+        <field name="order_line" eval="[
+            (0, 0, {'product_id': ref('product_paramedic'), 'product_uom_qty': 48, 'price_unit': 420}),
+            (0, 0, {'product_id': ref('product_ambulance'), 'product_uom_qty': 16, 'price_unit': 850}),
+            (0, 0, {'product_id': ref('product_first_aider'), 'product_uom_qty': 24, 'price_unit': 280}),
+            (0, 0, {'product_id': ref('product_equipment'), 'product_uom_qty': 1, 'price_unit': 3080}),
+        ]"/>
+    </record>
+
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('quotation_national_games')]"/>
+    </function>
+
+    <record id="booking_national_games" model="kem.event.booking">
+        <field name="name">Botswana National Games — Medical Standby</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="opportunity_id" ref="lead_national_games"/>
+        <field name="sale_order_id" ref="quotation_national_games"/>
+        <field name="event_type">sporting</field>
+        <field name="location">Botswana National Stadium, Gaborone</field>
+        <field name="start_date" eval="'2026-11-21'"/>
+        <field name="end_date" eval="'2026-11-21'"/>
+        <field name="service_start">06:30</field>
+        <field name="service_end">19:00</field>
+        <field name="attendance" eval="3200"/>
+        <field name="organiser">Mr. T. Selepe</field>
+        <field name="requirement">Five medical personnel, two ambulances and three first aid points across the stadium and athletics track.</field>
+        <field name="personnel_required" eval="5"/>
+        <field name="vehicle_required">2 ambulances</field>
+        <field name="equipment_required">First aid kits x6, oxygen x3, defibrillators x2, stretchers x2</field>
+        <field name="state">completed</field>
+        <field name="team_ids" eval="[(6, 0, [ref('employee_medical_officer'), ref('employee_paramedic'), ref('employee_aider_one'), ref('employee_aider_two'), ref('employee_driver')])]"/>
+        <field name="vehicle_ids" eval="[(6, 0, [ref('vehicle_ambulance_one'), ref('vehicle_ambulance_two')])]"/>
+        <field name="notes">Full medical coverage delivered successfully. Equipment issued from the main store and returned after the event.</field>
+        <field name="completion_notes">12 patient contacts, 2 minor injuries treated on site, 1 transfer to hospital. All teams stood down at 19:00 and equipment was reconciled.</field>
+    </record>
+
+    <record id="job_national_games" model="kem.operational.job">
+        <field name="name">National Games — medical deployment</field>
+        <field name="job_type">event</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="booking_id" ref="booking_national_games"/>
+        <field name="state">completed</field>
+        <field name="opened" eval="'2026-11-21 06:00:00'"/>
+        <field name="closed" eval="'2026-11-21 19:15:00'"/>
+        <field name="team_ids" eval="[(6, 0, [ref('employee_medical_officer'), ref('employee_paramedic'), ref('employee_aider_one'), ref('employee_aider_two')])]"/>
+        <field name="vehicle_ids" eval="[(6, 0, [ref('vehicle_ambulance_one'), ref('vehicle_ambulance_two')])]"/>
+        <field name="notes">Deployment completed. All patient contact records filed under the service report.</field>
+        <field name="documents">Service report and signed agreement attached to the booking record.</field>
+    </record>
+
+    <record id="doc_hero_signed" model="kem.document.record">
+        <field name="name">Signed agreement — Botswana National Games</field>
+        <field name="category">contract</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="booking_id" ref="booking_national_games"/>
+        <field name="reference">QUO-2026-010</field>
+        <field name="access_level">Management</field>
+        <field name="notes">Signed via Odoo Sign during booking confirmation.</field>
+    </record>
+
+    <record id="doc_hero_report" model="kem.document.record">
+        <field name="name">Service report — Botswana National Games</field>
+        <field name="category">report</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="booking_id" ref="booking_national_games"/>
+        <field name="job_id" ref="job_national_games"/>
+        <field name="reference">EVT-2026-010</field>
+        <field name="access_level">Operations</field>
+    </record>
+
+    <record id="invoice_national_games" model="account.move">
+        <field name="move_type">out_invoice</field>
+        <field name="partner_id" ref="partner_national_games"/>
+        <field name="journal_id" search="[('type', '=', 'sale')]"/>
+        <field name="ref">INV-2026-010</field>
+        <field name="invoice_date" eval="'2026-11-23'"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {'name': 'Medical standby and first aid — Botswana National Games', 'quantity': 1, 'price_unit': 28500}),
+        ]"/>
+    </record>
+
+    <function model="account.move" name="action_post">
+        <value eval="[ref('invoice_national_games')]"/>
+    </function>
+
+</odoo>

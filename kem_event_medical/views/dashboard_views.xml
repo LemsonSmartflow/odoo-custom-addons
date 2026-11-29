@@ -7,31 +7,104 @@
         <field name="arch" type="xml">
             <form string="Management Dashboard">
                 <sheet>
-                    <div class="oe_title">
+                    <div class="oe_title mb-4">
                         <h1>Event Medical — Management Overview</h1>
                         <div class="text-muted">Live figures from Bookings, Jobs, Fleet, Inventory and Accounting.</div>
                     </div>
-                    <group>
-                        <group string="Service delivery">
-                            <field name="bookings_total"/>
-                            <field name="confirmed_bookings"/>
-                            <field name="completed_bookings"/>
-                            <field name="upcoming_deployments"/>
-                            <field name="open_jobs"/>
-                        </group>
-                        <group string="Resources">
-                            <field name="vehicles_available"/>
-                            <field name="vehicles_maintenance"/>
-                            <field name="stock_alerts"/>
-                        </group>
-                        <group string="Finance">
-                            <field name="invoices_open"/>
-                            <field name="revenue_invoiced"/>
-                            <field name="expenses_total"/>
-                            <field name="currency_id" invisible="1"/>
-                            <field name="company_id" invisible="1"/>
-                        </group>
-                    </group>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="p-3 rounded h-100" style="background:linear-gradient(135deg,#2b1a25,#6d3b5c);color:#fff;">
+                                <div class="text-uppercase small">Total bookings</div>
+                                <div class="display-4 fw-bold"><field name="bookings_total"/></div>
+                                <div class="small">All service bookings</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 rounded h-100" style="background:linear-gradient(135deg,#0e8f7e,#3fbca9);color:#fff;">
+                                <div class="text-uppercase small">Confirmed</div>
+                                <div class="display-4 fw-bold"><field name="confirmed_bookings"/></div>
+                                <div class="small">Signed-off events</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 rounded h-100" style="background:linear-gradient(135deg,#a02013,#d9542f);color:#fff;">
+                                <div class="text-uppercase small">Upcoming deployments</div>
+                                <div class="display-4 fw-bold"><field name="upcoming_deployments"/></div>
+                                <div class="small">Confirmed / planning / ready</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 rounded h-100" style="background:linear-gradient(135deg,#2f6fb5,#5b9bd5);color:#fff;">
+                                <div class="text-uppercase small">Completed events</div>
+                                <div class="display-4 fw-bold"><field name="completed_bookings"/></div>
+                                <div class="small">Delivered successfully</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card h-100"><div class="card-body">
+                                <h5 class="fw-bold mb-3">Service delivery</h5>
+                                <div class="mb-3">
+                                    <label class="small text-muted">Bookings confirmed</label>
+                                    <field name="confirmed_pct" widget="progress"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="small text-muted">Ready / in progress</label>
+                                    <field name="ready_pct" widget="progress"/>
+                                </div>
+                                <div>
+                                    <label class="small text-muted">Events completed</label>
+                                    <field name="completed_pct" widget="progress"/>
+                                </div>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card h-100"><div class="card-body">
+                                <h5 class="fw-bold mb-3">Finance</h5>
+                                <div class="mb-3">
+                                    <label class="small text-muted">Invoices paid</label>
+                                    <field name="paid_pct" widget="progress"/>
+                                </div>
+                                <div class="d-flex justify-content-between border-top pt-3 mt-3">
+                                    <span class="text-muted">Total invoiced</span>
+                                    <strong><field name="revenue_invoiced"/></strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Open invoices</span>
+                                    <strong><field name="invoices_open"/></strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Recorded expenses</span>
+                                    <strong><field name="expenses_total"/></strong>
+                                </div>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-4">
+                            <div class="card"><div class="card-body d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Open jobs</span><h3 class="mb-0"><field name="open_jobs"/></h3>
+                            </div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card"><div class="card-body d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Vehicles available / in maintenance</span>
+                                <h3 class="mb-0"><field name="vehicles_available"/> / <field name="vehicles_maintenance"/></h3>
+                            </div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card"><div class="card-body d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Low stock alerts</span><h3 class="mb-0"><field name="stock_alerts"/></h3>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
                 </sheet>
             </form>
         </field>
