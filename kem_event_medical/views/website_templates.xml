@@ -94,4 +94,108 @@
         <field name="sequence" eval="70"/>
     </record>
 
+    <!-- ==================== Homepage content ==================== -->
+    <template id="kem_homepage_content" inherit_id="website.homepage"
+              name="Event Medical Homepage Content" priority="16">
+        <xpath expr="//div[@id='wrap']" position="inside">
+
+            <section class="o_colored_level"
+                     style="background:linear-gradient(120deg,#2b1a25 0%,#6d3b5c 100%);color:#ffffff;">
+                <div class="container py-5">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-7">
+                            <span class="badge rounded-pill"
+                                  style="background:#0e8f7e;color:#fff;">Emergency &amp; event medical services</span>
+                            <h1 class="display-4 fw-bold mt-3 mb-3">Medical cover you can count on.</h1>
+                            <p class="lead mb-4">
+                                Qualified responders, ambulances and first aid teams for sporting events,
+                                corporate functions, community gatherings and emergency response support.
+                                One enquiry, one coordinated plan.
+                            </p>
+                            <a href="/event-medical/enquire" class="btn btn-lg me-2"
+                               style="background:#0e8f7e;color:#fff;">Request medical cover</a>
+                            <a href="#kem-services" class="btn btn-lg btn-outline-light">See our services</a>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="p-4 rounded" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);">
+                                <h4 class="fw-bold mb-3">Ready when it matters</h4>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">&#10003; Registered paramedics and first aiders</li>
+                                    <li class="mb-2">&#10003; Equipped ambulances and response vehicles</li>
+                                    <li class="mb-2">&#10003; Event medical standby and first aid cover</li>
+                                    <li class="mb-2">&#10003; Planning, deployment and reporting in one place</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kem-services" class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">How we can help</h2>
+                    <p class="text-muted">Medical coverage designed around your event and your people.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="display-6 mb-3" style="color:#0e8f7e;">&#9900;</div>
+                                <h5 class="fw-bold">Event medical standby</h5>
+                                <p class="text-muted mb-0">Paramedics, medical officers and first aiders on site for the full duration of your event.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="display-6 mb-3" style="color:#6d3b5c;">&#43;</div>
+                                <h5 class="fw-bold">Ambulance &amp; first aid</h5>
+                                <p class="text-muted mb-0">Ambulance standby, response vehicles and first aid points with the right equipment.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="display-6 mb-3" style="color:#a02013;">&#9678;</div>
+                                <h5 class="fw-bold">Emergency response support</h5>
+                                <p class="text-muted mb-0">Corporate emergency coverage and operational response support when you need it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="o_colored_level" style="background:#f3eaf0;">
+                <div class="container py-5">
+                    <h2 class="fw-bold text-center mb-5">From enquiry to deployment</h2>
+                    <div class="row g-4 text-center">
+                        <div class="col-md-3"><h1 style="color:#6d3b5c;">1</h1><h6 class="fw-bold">Enquire</h6><p class="small text-muted">Tell us about your event and requirements.</p></div>
+                        <div class="col-md-3"><h1 style="color:#6d3b5c;">2</h1><h6 class="fw-bold">Quote &amp; confirm</h6><p class="small text-muted">We prepare a tailored quotation and confirm the booking.</p></div>
+                        <div class="col-md-3"><h1 style="color:#6d3b5c;">3</h1><h6 class="fw-bold">Plan &amp; deploy</h6><p class="small text-muted">Crew, vehicles and equipment are scheduled and deployed.</p></div>
+                        <div class="col-md-3"><h1 style="color:#6d3b5c;">4</h1><h6 class="fw-bold">Complete</h6><p class="small text-muted">Service records, documentation and invoicing are completed.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container py-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold">Talk to our operations team</h2>
+                        <p class="lead text-muted">Tell us the date, location and expected attendance. We will build the right medical cover for your event.</p>
+                        <p class="mb-1"><strong>Phone:</strong> <t t-esc="request.env.company.phone or '+267 71 234 567'"/></p>
+                        <p class="mb-1"><strong>Email:</strong> <t t-esc="request.env.company.email or 'operations@kemedresponse.co.bw'"/></p>
+                        <p class="text-muted small mt-3">Demonstration website — all names and records are fictional.</p>
+                    </div>
+                    <div class="col-lg-6 text-lg-end">
+                        <a href="/event-medical/enquire" class="btn btn-lg"
+                           style="background:#0e8f7e;color:#fff;">Request medical cover</a>
+                    </div>
+                </div>
+            </section>
+
+        </xpath>
+    </template>
+
 </odoo>
