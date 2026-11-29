@@ -77,7 +77,11 @@
             <div class="container py-5 text-center">
                 <h1>Thank you</h1>
                 <p class="lead">Your enquiry has been received and added to our CRM pipeline.</p>
-                <p>Reference: <strong t-esc="reference"/></p>
+                <p>Booking reference: <strong t-esc="reference"/></p>
+                <p t-if="opportunity">
+                    CRM opportunity created: <strong t-esc="opportunity.name"/>
+                    <br/><span class="text-muted">Stage: <t t-esc="opportunity.stage_id.name"/></span>
+                </p>
                 <a class="btn btn-primary mt-3" href="/event-medical/enquire">Submit another enquiry</a>
             </div>
         </t>

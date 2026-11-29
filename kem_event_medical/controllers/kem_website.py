@@ -33,6 +33,10 @@ class KemWebsiteEnquiry(http.Controller):
         partner = self._find_partner(values)
         source = request.env.ref('kem_event_medical.utm_source_website_enquiry', raise_if_not_found=False)
         stage = request.env.ref('kem_event_medical.stage_new_enquiry', raise_if_not_found=False)
+        # My Pipeline filters on user_id; assign a salesperson so website
+        # opportunities appear in the default CRM pipeline view.
+        sales_user = request.env.ref('base.user_admin', raise_if_not_found=False) or request.env.user
+        team = request.env['crm.team'].sudo().search([], limit=1)
 
         lead_vals = {
             'name': '%s — %s' % (values['event_name'] or 'Event medical enquiry',
@@ -45,6 +49,8 @@ class KemWebsiteEnquiry(http.Controller):
             'type': 'opportunity',
             'description': self._description(values),
             'source_id': source.id if source else False,
+            'user_id': sales_user.id,
+            'team_id': team.id if team else False,
         }
         if stage:
             lead_vals['stage_id'] = stage.id
@@ -67,12 +73,18 @@ class KemWebsiteEnquiry(http.Controller):
         }
         booking = request.env['kem.event.booking'].sudo().create(booking_vals)
         lead.sudo().write({'kem_booking_id': booking.id})
-        return request.redirect('/event-medical/enquire/thanks?ref=%s' % booking.reference)
+        return request.redirect('/event-medical/enquire/thanks?ref=%s&opp_id=%s'
+                                % (booking.reference, lead.id))
 
     @http.route('/event-medical/enquire/thanks', type='http', auth='public', website=True)
     def enquiry_thanks(self, **kw):
+        opp_id = kw.get('opp_id') or ''
+        opportunity = False
+        if str(opp_id).isdigit():
+            opportunity = request.env['crm.lead'].sudo().browse(int(opp_id)).exists()
         return request.render('kem_event_medical.kem_enquiry_thanks', {
             'reference': kw.get('ref') or '',
+            'opportunity': opportunity,
         })
 
     @staticmethod
