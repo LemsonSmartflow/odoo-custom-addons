@@ -47,6 +47,7 @@ All demonstration records are fictional.
         'data/pipeline_stages.xml',
         'data/website_leads.xml',
         'data/email_enquiries.xml',
+        'reports/kem_reports.xml',
         'views/booking_views.xml',
         'views/job_views.xml',
         'views/document_views.xml',
@@ -58,7 +59,6 @@ All demonstration records are fictional.
         'views/enterprise_navigation_views.xml',
         'views/crm_leads_views.xml',
         'views/website_templates.xml',
-        'reports/kem_reports.xml',
     ],
     'demo': [
         'demo/company.xml',
