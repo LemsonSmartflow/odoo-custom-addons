@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <odoo>
 
     <record id="view_kem_dashboard_form" model="ir.ui.view">
@@ -8,7 +8,7 @@
             <form string="Management Dashboard">
                 <sheet>
                     <div class="oe_title mb-4">
-                        <h1>Event Medical — Management Overview</h1>
+                        <h1>Event Medical â€” Management Overview</h1>
                         <div class="text-muted">Live figures from Bookings, Jobs, Fleet, Inventory and Accounting.</div>
                     </div>
 
@@ -48,15 +48,15 @@
                             <div class="card h-100"><div class="card-body">
                                 <h5 class="fw-bold mb-3">Service delivery</h5>
                                 <div class="mb-3">
-                                    <label class="small text-muted">Bookings confirmed</label>
+                                    <span class="o_form_label small text-muted">Bookings confirmed</span>
                                     <field name="confirmed_pct" widget="progress"/>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="small text-muted">Ready / in progress</label>
+                                    <span class="o_form_label small text-muted">Ready / in progress</span>
                                     <field name="ready_pct" widget="progress"/>
                                 </div>
                                 <div>
-                                    <label class="small text-muted">Events completed</label>
+                                    <span class="o_form_label small text-muted">Events completed</span>
                                     <field name="completed_pct" widget="progress"/>
                                 </div>
                             </div></div>
@@ -65,7 +65,7 @@
                             <div class="card h-100"><div class="card-body">
                                 <h5 class="fw-bold mb-3">Finance</h5>
                                 <div class="mb-3">
-                                    <label class="small text-muted">Invoices paid</label>
+                                    <span class="o_form_label small text-muted">Invoices paid</span>
                                     <field name="paid_pct" widget="progress"/>
                                 </div>
                                 <div class="d-flex justify-content-between border-top pt-3 mt-3">
@@ -117,3 +117,4 @@
     </record>
 
 </odoo>
+
