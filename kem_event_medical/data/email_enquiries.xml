@@ -25,7 +25,7 @@
         <field name="trigger">on_create</field>
         <field name="filter_domain" eval="[('source_id', '=', ref('kem_event_medical.utm_source_email_enquiry'))]"/>
         <field name="state">code</field>
-        <field name="code" type="text"><![CDATA[
+        <field name="code"><![CDATA[
 todo = env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
 user = record.user_id or env.ref('base.user_admin')
 if todo:
