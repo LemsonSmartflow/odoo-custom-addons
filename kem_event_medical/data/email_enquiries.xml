@@ -17,32 +17,7 @@
         })"/>
     </record>
 
-    <!-- Notify the assigned user when an email enquiry lands. -->
-    <record id="automation_email_enquiry_notify" model="base.automation">
-        <field name="name">Email enquiry — notify assigned user</field>
-        <field name="model_id" ref="crm.model_crm_lead"/>
-        <field name="trigger">on_create</field>
-        <field name="filter_domain" eval="[('source_id', '=', ref('kem_event_medical.utm_source_email_enquiry'))]"/>
-        <field name="state">code</field>
-        <field name="code"><![CDATA[
-todo = env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
-user = record.user_id or env.ref('base.user_admin')
-if todo:
-    env['mail.activity'].sudo().create({
-        'activity_type_id': todo.id,
-        'summary': 'New email enquiry: %s' % record.name,
-        'note': '<p>Review and qualify this email enquiry.</p>',
-        'res_model_id': env['ir.model'].sudo()._get('crm.lead').id,
-        'res_id': record.id,
-        'user_id': user.id,
-    })
-record.sudo().message_post(
-    body='<p>New email enquiry received.</p>',
-    partner_ids=[user.partner_id.id],
-    message_type='notification',
-    subtype_xmlid='mail.mt_comment',
-)
-        ]]></field>
-    </record>
+    <!-- Notification for email enquiries is handled in models/crm_lead.py so
+         no separate automation module is required. -->
 
 </odoo>
