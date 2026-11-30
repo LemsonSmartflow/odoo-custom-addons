@@ -9,7 +9,6 @@
     <record id="mail_alias_email_enquiry" model="mail.alias">
         <field name="alias_name">event-medical</field>
         <field name="alias_model_id" ref="crm.model_crm_lead"/>
-        <field name="alias_user_id" ref="base.user_admin"/>
         <field name="alias_contact">everyone</field>
         <field name="alias_defaults" eval="repr({
             'type': 'opportunity',
