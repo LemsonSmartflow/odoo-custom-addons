@@ -65,6 +65,14 @@ ambulances, completed job, signed agreement, service report and posted invoice.
   **Email Enquiry** via an Odoo `mail.alias`; an automated action notifies the
   assigned user. Both sources have their own menu under Event Medical.
 
+## Vehicle duty status
+
+Fleet vehicles use three operational states: **Available**, **On Duty** and
+**Maintenance**. When an operational job is moved to Dispatched, En Route or
+On Site, its allocated vehicles automatically switch to **On Duty**. Completing
+or cancelling the job returns them to **Available**. The dashboard shows all
+three counts.
+
 ## Branded PDF reports
 
 Two QWeb PDF reports are available from the booking form and the Print menu:

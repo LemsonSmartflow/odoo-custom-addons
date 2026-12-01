@@ -129,6 +129,7 @@ class KemEventBooking(models.Model):
             booking.state = 'in_progress'
             for job in booking.job_ids.filtered(lambda j: j.state in ('new', 'assigned')):
                 job.state = 'dispatched'
+                job._kem_apply_vehicle_state()
         return True
 
     def action_complete(self):
@@ -138,6 +139,7 @@ class KemEventBooking(models.Model):
             for job in booking.job_ids.filtered(lambda j: j.state != 'completed'):
                 job.state = 'completed'
                 job.closed = fields.Datetime.now()
+                job._kem_apply_vehicle_state()
             booking._enterprise_on_complete()
             booking.message_post(body='Event completed and service records published.')
         return True
@@ -158,6 +160,7 @@ class KemEventBooking(models.Model):
             'opened': fields.Datetime.now(),
             'notes': self.notes,
         })
+        job._kem_apply_vehicle_state()
         job._enterprise_create_fsm_task()
         return job
 

@@ -46,6 +46,20 @@ class KemOperationalJob(models.Model):
     def _job_order(self):
         return [value for value, _label in JOB_STATES]
 
+    def _kem_apply_vehicle_state(self):
+        """Reflect the deployment stage on the allocated fleet vehicles.
+
+        Dispatched / En Route / On Site -> On Duty.
+        Completed / Cancelled          -> Available.
+        """
+        on_duty = self.env.ref('kem_event_medical.fleet_state_on_duty', raise_if_not_found=False)
+        available = self.env.ref('kem_event_medical.fleet_state_available', raise_if_not_found=False)
+        for job in self:
+            target = on_duty if job.state in ('dispatched', 'en_route', 'on_site') else available
+            if target and job.vehicle_ids:
+                job.vehicle_ids.write({'state_id': target.id})
+        return True
+
     def action_next(self):
         order = self._job_order()
         for job in self:
@@ -54,6 +68,7 @@ class KemOperationalJob(models.Model):
                 job.state = order[index + 1]
                 if job.state == 'completed' and not job.closed:
                     job.closed = fields.Datetime.now()
+                job._kem_apply_vehicle_state()
         return True
 
     def action_set_state(self):
@@ -64,12 +79,14 @@ class KemOperationalJob(models.Model):
                 job.state = target
                 if target == 'completed' and not job.closed:
                     job.closed = fields.Datetime.now()
+                job._kem_apply_vehicle_state()
         return True
 
     def action_complete(self):
         for job in self:
             job.state = 'completed'
             job.closed = fields.Datetime.now()
+            job._kem_apply_vehicle_state()
         return True
 
     def _enterprise_create_fsm_task(self):

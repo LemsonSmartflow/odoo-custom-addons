@@ -184,16 +184,19 @@
         <field name="model_id" ref="model_ambulance_one"/>
         <field name="license_plate">BW-AMB-001</field>
         <field name="odometer" eval="42800"/>
+        <field name="state_id" ref="kem_event_medical.fleet_state_available"/>
     </record>
     <record id="vehicle_ambulance_two" model="fleet.vehicle">
         <field name="model_id" ref="model_ambulance_two"/>
         <field name="license_plate">BW-AMB-002</field>
         <field name="odometer" eval="61200"/>
+        <field name="state_id" ref="kem_event_medical.fleet_state_available"/>
     </record>
     <record id="vehicle_response" model="fleet.vehicle">
         <field name="model_id" ref="model_response"/>
         <field name="license_plate">BW-RSP-004</field>
         <field name="odometer" eval="29600"/>
+        <field name="state_id" ref="kem_event_medical.fleet_state_available"/>
     </record>
 
     <!-- Event bookings -->

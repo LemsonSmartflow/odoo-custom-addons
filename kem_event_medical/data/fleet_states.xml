@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+
+    <!-- Operational vehicle states used by the field-service workflow. -->
+    <record id="fleet_state_available" model="fleet.vehicle.state">
+        <field name="name">Available</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="fleet_state_on_duty" model="fleet.vehicle.state">
+        <field name="name">On Duty</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="fleet_state_maintenance" model="fleet.vehicle.state">
+        <field name="name">Maintenance</field>
+        <field name="sequence">30</field>
+    </record>
+
+</odoo>

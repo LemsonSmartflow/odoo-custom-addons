@@ -8,7 +8,7 @@
             <form string="Management Dashboard">
                 <sheet>
                     <div class="oe_title mb-4">
-                        <h1>Event Medical â€” Management Overview</h1>
+                        <h1>Event Medical” Management Overview</h1>
                         <div class="text-muted">Live figures from Bookings, Jobs, Fleet, Inventory and Accounting.</div>
                     </div>
 
@@ -92,8 +92,8 @@
                         </div>
                         <div class="col-md-4">
                             <div class="card"><div class="card-body d-flex justify-content-between align-items-center">
-                                <span class="text-muted">Vehicles available / in maintenance</span>
-                                <h3 class="mb-0"><field name="vehicles_available"/> / <field name="vehicles_maintenance"/></h3>
+                                <span class="text-muted">Available / On duty / Maintenance</span>
+                                <h4 class="mb-0"><field name="vehicles_available"/> / <field name="vehicles_on_duty"/> / <field name="vehicles_maintenance"/></h4>
                             </div></div>
                         </div>
                         <div class="col-md-4">

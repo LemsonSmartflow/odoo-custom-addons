@@ -12,6 +12,7 @@ class KemDashboard(models.TransientModel):
     upcoming_deployments = fields.Integer('Upcoming Deployments', compute='_compute_values')
     open_jobs = fields.Integer('Open Operational Jobs', compute='_compute_values')
     vehicles_available = fields.Integer('Available Vehicles', compute='_compute_values')
+    vehicles_on_duty = fields.Integer('Vehicles On Duty', compute='_compute_values')
     vehicles_maintenance = fields.Integer('Vehicles in Maintenance', compute='_compute_values')
     stock_alerts = fields.Integer('Low Stock Alerts', compute='_compute_values')
     invoices_open = fields.Integer('Open Customer Invoices', compute='_compute_values')
@@ -43,11 +44,15 @@ class KemDashboard(models.TransientModel):
                 ('state', 'in', ('confirmed', 'planning', 'ready', 'in_progress'))
             ])
             dash.open_jobs = Job.search_count([('state', 'not in', ('completed', 'cancelled'))])
-            if 'status_id' in Vehicle._fields:
-                dash.vehicles_available = Vehicle.search_count([('status_id.name', '=', 'Available')])
-                dash.vehicles_maintenance = Vehicle.search_count([('status_id.name', '=', 'Maintenance')])
+            state_field = 'state_id' if 'state_id' in Vehicle._fields else (
+                'status_id' if 'status_id' in Vehicle._fields else False)
+            if state_field:
+                dash.vehicles_available = Vehicle.search_count([(state_field + '.name', '=', 'Available')])
+                dash.vehicles_on_duty = Vehicle.search_count([(state_field + '.name', '=', 'On Duty')])
+                dash.vehicles_maintenance = Vehicle.search_count([(state_field + '.name', '=', 'Maintenance')])
             else:
                 dash.vehicles_available = Vehicle.search_count([])
+                dash.vehicles_on_duty = 0
                 dash.vehicles_maintenance = 0
             dash.stock_alerts = sum(
                 1 for quant in self.env['stock.quant'].search([])
