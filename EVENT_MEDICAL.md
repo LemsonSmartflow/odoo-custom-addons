@@ -29,7 +29,7 @@ One Odoo addon: `kem_event_medical`. It provides:
 ## Dependencies
 
 Standard: CRM, Sales, Contacts, Employees, Fleet, Inventory, Maintenance,
-Project, Accounting, Expenses, Website, Website CRM.
+Project, Accounting, Expenses, Website, Website CRM, eCommerce.
 
 Enterprise: Planning, Documents, Sign.
 
@@ -58,11 +58,14 @@ ambulances, completed job, signed agreement, service report and posted invoice.
 
 ## Lead sources and notifications
 
-- Website form at `/event-medical/enquire` lists the bookable services from a
-  dedicated product category with their prices. The customer ticks the ones
-  they need; submission creates a CRM **opportunity**, a **sale quotation**
-  containing exactly those services, a linked draft booking, a bell
-  notification and a To Do activity for the assigned user.
+- Website form at `/event-medical/enquire` lists **published Odoo products**
+  from the `Event Medical Services` product category, with their catalogue
+  prices. These are real records in Sales → Products, published through
+  Odoo eCommerce (`is_published`). The customer ticks the ones they need;
+  submission creates a CRM **opportunity**, a **sale quotation** containing
+  exactly those product records, a linked draft booking, a bell notification
+  and a To Do activity for the assigned user. Adding or changing a service is
+  done in Sales → Products — it then appears on the website automatically.
 - `/event-medical/services` shows the same service catalogue as a public page.
 - Emails to `event-medical@<catchall domain>` create opportunities tagged
   **Email Enquiry** via an Odoo `mail.alias`; an automated action notifies the

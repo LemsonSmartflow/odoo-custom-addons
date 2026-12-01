@@ -23,7 +23,9 @@ class KemWebsiteEnquiry(http.Controller):
         if not category:
             return request.env['product.product']
         return request.env['product.product'].sudo().search([
-            ('categ_id', '=', category.id), ('sale_ok', '=', True)
+            ('categ_id', '=', category.id),
+            ('sale_ok', '=', True),
+            ('product_tmpl_id.is_published', '=', True),
         ])
 
     @http.route('/event-medical/enquire', type='http', auth='public', website=True)

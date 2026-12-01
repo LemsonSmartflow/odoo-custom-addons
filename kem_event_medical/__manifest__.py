@@ -1,6 +1,6 @@
 {
     'name': 'Event Medical Services',
-    'version': '19.0.4.2.0',
+    'version': '19.0.4.3.0',
     'summary': 'Emergency response and event medical bookings, jobs and records',
     'category': 'Services',
     'author': 'Smartflow',
@@ -36,6 +36,7 @@ All demonstration records are fictional.
         'hr_expense',
         'website',
         'website_crm',
+        'website_sale',
         'planning',
         'documents',
         'sign',

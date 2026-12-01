@@ -29,9 +29,25 @@ def _protected_ids(env):
     return protected
 
 
+def _publish_service_products(env):
+    """Make our service products visible on the website / shop."""
+    category = env.ref('kem_event_medical.product_category_kem_services', raise_if_not_found=False)
+    if not category:
+        return
+    try:
+        products = env['product.product'].sudo().search([('categ_id', '=', category.id)])
+        templates = products.mapped('product_tmpl_id')
+        if templates and 'is_published' in templates._fields:
+            templates.write({'is_published': True})
+            _logger.info('Published %s Event Medical service products', len(templates))
+    except Exception as exc:  # pragma: no cover - version specific
+        _logger.warning('Could not publish service products: %s', exc)
+
+
 def remove_odoo_demo_data(env):
     # Odoo 19 calls post_init hooks with the environment as their only
     # argument (older versions passed (cr, registry)).
+    _publish_service_products(env)
     # Only act on databases where our demo data was actually loaded.
     if not env.ref('kem_event_medical.employee_paramedic', raise_if_not_found=False):
         return
