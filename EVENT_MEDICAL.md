@@ -58,9 +58,12 @@ ambulances, completed job, signed agreement, service report and posted invoice.
 
 ## Lead sources and notifications
 
-- Website form at `/event-medical/enquire` creates a CRM **opportunity**, a
-  linked draft booking, a bell notification and a To Do activity for the
-  assigned user.
+- Website form at `/event-medical/enquire` lists the bookable services from a
+  dedicated product category with their prices. The customer ticks the ones
+  they need; submission creates a CRM **opportunity**, a **sale quotation**
+  containing exactly those services, a linked draft booking, a bell
+  notification and a To Do activity for the assigned user.
+- `/event-medical/services` shows the same service catalogue as a public page.
 - Emails to `event-medical@<catchall domain>` create opportunities tagged
   **Email Enquiry** via an Odoo `mail.alias`; an automated action notifies the
   assigned user. Both sources have their own menu under Event Medical.

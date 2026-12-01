@@ -16,10 +16,27 @@ EVENT_TYPES = [
 
 class KemWebsiteEnquiry(http.Controller):
 
+    @staticmethod
+    def _services():
+        category = request.env.ref(
+            'kem_event_medical.product_category_kem_services', raise_if_not_found=False)
+        if not category:
+            return request.env['product.product']
+        return request.env['product.product'].sudo().search([
+            ('categ_id', '=', category.id), ('sale_ok', '=', True)
+        ])
+
     @http.route('/event-medical/enquire', type='http', auth='public', website=True)
     def enquiry_form(self, **kw):
         return request.render('kem_event_medical.kem_enquiry_form', {
             'event_types': EVENT_TYPES,
+            'services': self._services(),
+        })
+
+    @http.route('/event-medical/services', type='http', auth='public', website=True)
+    def services_page(self, **kw):
+        return request.render('kem_event_medical.kem_services_page', {
+            'services': self._services(),
         })
 
     @http.route('/event-medical/enquire/submit', type='http', auth='public',
@@ -38,6 +55,12 @@ class KemWebsiteEnquiry(http.Controller):
         sales_user = request.env.ref('base.user_admin', raise_if_not_found=False) or request.env.user
         team = request.env['crm.team'].sudo().search([], limit=1)
 
+        selected_ids = []
+        for value in request.httprequest.form.getlist('service_ids'):
+            if str(value).isdigit():
+                selected_ids.append(int(value))
+        selected = request.env['product.product'].sudo().browse(selected_ids).exists()
+
         lead_vals = {
             'name': '%s — %s' % (values['event_name'] or 'Event medical enquiry',
                                 values['company'] or values['contact_name'] or 'Website enquiry'),
@@ -51,15 +74,29 @@ class KemWebsiteEnquiry(http.Controller):
             'source_id': source.id if source else False,
             'user_id': sales_user.id,
             'team_id': team.id if team else False,
+            'expected_revenue': sum(selected.mapped('list_price')),
         }
         if stage:
             lead_vals['stage_id'] = stage.id
         lead = request.env['crm.lead'].sudo().create(lead_vals)
 
+        quotation = False
+        if selected:
+            quotation = request.env['sale.order'].sudo().create({
+                'partner_id': partner.id if partner else False,
+                'note': 'Generated from the website enquiry for %s.' % values['event_name'],
+                'order_line': [(0, 0, {
+                    'product_id': product.id,
+                    'product_uom_qty': 1,
+                    'price_unit': product.list_price,
+                }) for product in selected],
+            })
+
         booking_vals = {
             'name': values['event_name'] or 'Website enquiry',
             'partner_id': partner.id if partner else False,
             'opportunity_id': lead.id,
+            'sale_order_id': quotation.id if quotation else False,
             'event_type': values['event_type'] if values['event_type'] in dict(EVENT_TYPES) else 'other',
             'location': values['location'],
             'start_date': values['event_date'] or False,
@@ -76,8 +113,9 @@ class KemWebsiteEnquiry(http.Controller):
 
         # Bell notification + To Do activity for the assigned user.
         lead._kem_notify_new_enquiry('New website enquiry received.')
-        return request.redirect('/event-medical/enquire/thanks?ref=%s&opp_id=%s'
-                                % (booking.reference, lead.id))
+        return request.redirect('/event-medical/enquire/thanks?ref=%s&opp_id=%s&quote_id=%s'
+                                % (booking.reference, lead.id,
+                                   quotation.id if quotation else 0))
 
     @http.route('/event-medical/enquire/thanks', type='http', auth='public', website=True)
     def enquiry_thanks(self, **kw):
@@ -85,9 +123,14 @@ class KemWebsiteEnquiry(http.Controller):
         opportunity = False
         if str(opp_id).isdigit():
             opportunity = request.env['crm.lead'].sudo().browse(int(opp_id)).exists()
+        quotation = False
+        quote_id = kw.get('quote_id') or ''
+        if str(quote_id).isdigit() and int(quote_id):
+            quotation = request.env['sale.order'].sudo().browse(int(quote_id)).exists()
         return request.render('kem_event_medical.kem_enquiry_thanks', {
             'reference': kw.get('ref') or '',
             'opportunity': opportunity,
+            'quotation': quotation,
         })
 
     @staticmethod

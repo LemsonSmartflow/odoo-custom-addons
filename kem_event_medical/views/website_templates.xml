@@ -63,6 +63,25 @@
                                           placeholder="Personnel, ambulance, first aid cover, equipment..."/>
                             </div>
                             <div class="col-12">
+                                <label class="form-label">Services required — tick the ones you need</label>
+                                <div class="row">
+                                    <t t-foreach="services" t-as="service">
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox"
+                                                       name="service_ids" t-att-value="service.id"
+                                                       t-att-id="'service_%s' % service.id"/>
+                                                <label class="form-check-label" t-att-for="'service_%s' % service.id">
+                                                    <t t-esc="service.name"/>
+                                                    <span class="text-muted"> — P<t t-esc="service.list_price"/></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <small class="text-muted">Selected services are added to your quotation automatically.</small>
+                            </div>
+                            <div class="col-12">
                                 <button type="submit" class="btn btn-primary">Submit enquiry</button>
                             </div>
                         </form>
@@ -82,10 +101,45 @@
                     CRM opportunity created: <strong t-esc="opportunity.name"/>
                     <br/><span class="text-muted">Stage: <t t-esc="opportunity.stage_id.name"/></span>
                 </p>
+                <p t-if="quotation">
+                    Quotation prepared: <strong t-esc="quotation.name"/>
+                    <br/><span class="text-muted">Total: P<t t-esc="quotation.amount_total"/></span>
+                </p>
                 <a class="btn btn-primary mt-3" href="/event-medical/enquire">Submit another enquiry</a>
             </div>
         </t>
     </template>
+
+    <template id="kem_services_page" name="Event Medical Services">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <h1>Our services</h1>
+                <p class="lead text-muted">Medical personnel, ambulances, first aid and equipment — select what you need on the enquiry form and we will prepare your quotation.</p>
+                <div class="row g-4 mt-3">
+                    <t t-foreach="services" t-as="service">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold" t-esc="service.name"/>
+                                    <p class="display-6" style="color:#0e8f7e;">P<t t-esc="service.list_price"/></p>
+                                    <p class="text-muted small">per unit, as configured on the service catalogue.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <a class="btn btn-lg mt-4" style="background:#0e8f7e;color:#fff;"
+                   href="/event-medical/enquire">Request medical cover</a>
+            </div>
+        </t>
+    </template>
+
+    <record id="website_menu_kem_services" model="website.menu">
+        <field name="name">Our Services</field>
+        <field name="url">/event-medical/services</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" eval="65"/>
+    </record>
 
     <record id="website_menu_kem_enquiry" model="website.menu">
         <field name="name">Request Medical Cover</field>

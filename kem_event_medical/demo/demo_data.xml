@@ -63,6 +63,7 @@
     <record id="product_paramedic" model="product.product">
         <field name="name">Event medical standby — paramedic</field>
         <field name="type">service</field>
+        <field name="categ_id" ref="kem_event_medical.product_category_kem_services"/>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="list_price" eval="420"/>
@@ -70,6 +71,7 @@
     <record id="product_ambulance" model="product.product">
         <field name="name">Ambulance standby</field>
         <field name="type">service</field>
+        <field name="categ_id" ref="kem_event_medical.product_category_kem_services"/>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="list_price" eval="850"/>
@@ -77,6 +79,7 @@
     <record id="product_first_aider" model="product.product">
         <field name="name">First aid coverage</field>
         <field name="type">service</field>
+        <field name="categ_id" ref="kem_event_medical.product_category_kem_services"/>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="list_price" eval="280"/>
@@ -84,6 +87,7 @@
     <record id="product_extra_hours" model="product.product">
         <field name="name">Additional service hours</field>
         <field name="type">service</field>
+        <field name="categ_id" ref="kem_event_medical.product_category_kem_services"/>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="list_price" eval="350"/>
@@ -91,6 +95,7 @@
     <record id="product_equipment" model="product.product">
         <field name="name">Equipment &amp; consumables</field>
         <field name="type">service</field>
+        <field name="categ_id" ref="kem_event_medical.product_category_kem_services"/>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="list_price" eval="3080"/>
@@ -98,6 +103,7 @@
     <record id="product_response_vehicle" model="product.product">
         <field name="name">Response vehicle</field>
         <field name="type">service</field>
+        <field name="categ_id" ref="kem_event_medical.product_category_kem_services"/>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="list_price" eval="1200"/>

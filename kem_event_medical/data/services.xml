@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+
+    <!-- Category used by the website enquiry form to find bookable services. -->
+    <record id="product_category_kem_services" model="product.category">
+        <field name="name">Event Medical Services</field>
+    </record>
+
+</odoo>
